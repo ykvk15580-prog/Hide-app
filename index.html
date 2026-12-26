@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- स्क्रीन 0: गुप्त कोड सेटअप -->
+    <div id="setupScreen" class="card glass">
+        <div class="icon-badge">🔐</div>
+        <h2>गुप्त पासवर्ड बनाएं</h2>
+        <p>अपना 4 से 6 अंकों का गुप्त पिन सेट करें। कैलकुलेटर में यही नंबर लिखकर <b>=</b> दबाने पर तिजोरी खुलेगी।</p>
+        <input type="password" inputmode="numeric" id="pinInput" maxlength="6" placeholder="••••">
+        <button class="primary-btn" onclick="savePin()">पासवर्ड सुरक्षित करें</button>
+    </div>
+
+    <!-- स्क्रीन 1: असली कैलकुलेटर -->
+    <div id="calcScreen" class="card glass">
+        <div class="calc-top">
+            <span class="status-dot"></span>
+            <span class="calc-label">STANDARD</span>
+        </div>
+        <div class="display-box">
+            <div id="historyDisplay" class="history-text"></div>
+            <input type="text" id="mainDisplay" readonly placeholder="0">
+        </div>
+        <div class="keypad">
+            <button class="btn clear" onclick="clearAll()">AC</button>
+            <button class="btn op" onclick="backspace()">⌫</button>
+            <button class="btn op" onclick="appendVal('%')">%</button>
+            <button class="btn op" onclick="appendVal('/')">÷</button>
+
+            <button class="btn" onclick="appendVal('7')">7</button>
+            <button class="btn" onclick="appendVal('8')">8</button>
+            <button class="btn" onclick="appendVal('9')">9</button>
+            <button class="btn op" onclick="appendVal('*')">×</button>
+
+            <button class="btn" onclick="appendVal('4')">4</button>
+            <button class="btn" onclick="appendVal('5')">5</button>
+            <button class="btn" onclick="appendVal('6')">6</button>
+            <button class="btn op" onclick="appendVal('-')">−</button>
+
+            <button class="btn" onclick="appendVal('1')">1</button>
+            <button class="btn" onclick="appendVal('2')">2</button>
+            <button class="btn" onclick="appendVal('3')">3</button>
+            <button class="btn op" onclick="appendVal('+')">+</button>
+
+            <button class="btn" onclick="appendVal('0')">0</button>
+            <button class="btn" onclick="appendVal('00')">00</button>
+            <button class="btn" onclick="appendVal('.')">.</button>
+            <button class="btn equal" onclick="solveOrUnlock()">=</button>
+        </div>
+    </div>
+
+    <!-- स्क्रीन 2: गुप्त तिजोरी (Secret Vault) -->
+    <div id="vaultScreen" class="card glass">
+        <div class="vault-top">
+            <div>
+                <h2>🛡️ गुप्त तिजोरी</h2>
+                <span class="sub-text">सुरक्षित और एन्क्रिप्टेड</span>
+            </div>
+            <div class="vault-actions">
+                <button class="mini-btn" onclick="resetPinMode()">पिन बदलें</button>
+                <button class="mini-btn danger" onclick="lockNow()">लॉक</button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" id="tabPhotos" onclick="switchTab('photos')">🖼️ फ़ोटो (<span id="photoCount">0</span>)</button>
+            <button class="tab" id="tabNotes" onclick="switchTab('notes')">📝 गुप्त नोट्स</button>
+        </div>
+
+        <!-- फ़ोटो सेक्शन -->
+        <div id="photoSection" class="tab-content">
+            <label for="filePicker" class="upload-area">
+                <span>+ नई फ़ोटो छिपाएं</span>
+            </label>
+            <input type="file" id="filePicker" accept="image/*" onchange="addSecretPhoto(event)">
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+
+        <!-- नोट्स सेक्शन -->
+        <div id="notesSection" class="tab-content" style="display: none;">
+            <textarea id="vaultNotes" placeholder="यहाँ अपने निजी पासवर्ड या गुप्त बातें लिखें (अपने आप सेव होगा)..." oninput="autoSaveNotes()"></textarea>
+        </div>
+    </div>
+</div>
+
+<!-- फ़ोटो बड़ा करके देखने के लिए पॉपअप -->
+<div id="photoModal" class="modal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img id="modalImg" src="" alt="Secret Photo">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
